@@ -179,11 +179,11 @@ kQL.orm 使用手册（v1.0）
 
 ##### 2、必须知道的三大类型（DyQuery<T>、Dy、DyResult）
 
->DyQuery<T>类型：定义各种查询的入口，一般形式：var query = new DyQuery<T>() ; //T为具体的类型
 ```
-    public class DyQuery<TLeft> : AbsDyQuery , ICriteria<TLeft>
-```
-```
+DyQuery<T>类型：定义各种查询的入口，一般形式：var query = new DyQuery<T>() ; //T为具体的类型
+
+public class DyQuery<TLeft> : AbsDyQuery , ICriteria<TLeft>
+
 public interface ICriteria<TLeft>
         : IDyQuery
         , IJoin<TLeft>,IOn<TLeft>
@@ -195,20 +195,21 @@ public interface ICriteria<TLeft>
         , IProc<TLeft>
 ```
 
->Dy类型：执行DyQuery的操作类，真正执行数据库访问操作，一般形式：var result = new Dy().Query(query); //返回DyResult类型
 ```
- public class Dy
+Dy类型：执行DyQuery的操作类，真正执行数据库访问操作，一般形式：var result = new Dy().Query(query); //返回DyResult类型
+
+public class Dy
     {
         public DyResult Query(IDyQuery dyQuery);
         public void BulkInsert<T>(List<T> models, int perCommitRowCount = 102400, bool tableLock = true); //批量插入
     }
 ```
-
->DyResult类型：查询的结果，执行dy操作后，将结果集DataSet保存至DyResult内部，DyResult提供了很多将结果集转成特定结构的函数，一般形式：
+```
+DyResult类型：查询的结果，执行dy操作后，将结果集DataSet保存至DyResult内部，DyResult提供了很多将结果集转成特定结构的函数，一般形式：
         1. result.AsJson();//将结果转为json字符串，byte[]将进行Base64编码
         2. result.TList<T>();//将结果转为对象列表
         3. 更多.....
-```
+        
  public interface IDyResult
     {
         object AsRC(int tableIndex = 0);
@@ -244,7 +245,8 @@ public interface ICriteria<TLeft>
     }
 ```
 >综上，不管怎样，当你需要访问数据库时就3个步骤
->```
+
+```
 >var query = new DyQuery<T>().AsQuery();//定义DyQuery
 >var result = new Dy().Query(query);//执行数据库访问
 >var jsonResult = result.AsJson();//将结果集，转成json字符串
@@ -273,7 +275,7 @@ public interface ICriteria<TLeft>
                       .Where(t2 => t2.用户名=="Test" )
                       .Select(t2 => t2.账号)
                       .AsQuery(); 
-
+    
       //DyQuery<tb_user>显式指定别名t2,Join<tb_user>表的别名为t3
       //自连接的操作，其中第一个tb_user别名为t2，第二个tb_user别名为t3
       var query = new DyQuery<tb_user>(t2=>t2) 
@@ -299,7 +301,7 @@ public interface ICriteria<TLeft>
                     )
                     .Select(t1 => new { t1.账号, t1.用户名 })
                 .AsQuery();
-                      
+
 ```
 >当指定了表别名后，之后的Join,Where,Group,Select等方法中，表别名都要保持一致
 
@@ -340,12 +342,13 @@ public interface ICriteria<TLeft>
         public Decimal 金额 { get; set; } 
     }
 ```
+
 ```
            //调用无参数存储过程
             var query1 = new DyQuery<sp_get_order_all>().Proc(new sp_get_order_all { });
             var result1 = dy.Query(query1);
             Console.WriteLine(result1.AsJson());
-
+    
             //调用有参数存储过程
             var query2 = new DyQuery<sp_add_order>().Proc(new sp_add_order
             {
@@ -371,7 +374,7 @@ public interface ICriteria<TLeft>
         IInsertInst<TLeft> Insert<TRight>(TRight inst);
         IInsertInst<TLeft> Insert<TRight>(List<TRight> insts);
     }
-    
+
 ```
 > Insert支持实体对象或实体对象列表的混合插入，混合插入即可以使用不同类型的实体对象进行插入
 > Insert插入永远在同一个事务中，框架内自动加了事务。其他的Orm框架可能要要显示定义Transaction。
@@ -395,6 +398,7 @@ public interface ICriteria<TLeft>
             var result = new Dy().Query(query1);
             //result.RowCount;//影响的行数             
 ```
+
 ```
             //混合不同类型实体对象插入
             var multi_category = new List<tb_categories> {
@@ -441,7 +445,7 @@ public interface ICriteria<TLeft>
                     顺序=1
                 }
             };
-
+    
             var multi_products = new List<int> { 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 }.Select(i =>
             {
                 Thread.Sleep(50);
@@ -472,8 +476,9 @@ public interface ICriteria<TLeft>
             }else{
               //插入失败 
             }
-            
+
 ```
+
 ```
             //大批量数据插入 
             var multi_user_batch = new List<int> { 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 }.Select(i =>
@@ -512,7 +517,7 @@ public interface ICriteria<TLeft>
         IDeleteInst<TLeft> Delete<TRight>(TRight inst);
         IDeleteInst<TLeft> Delete<TRight>(List<TRight> insts);
     }
-    
+
 ```
 > 根据实体对象删除，实体必须定义主键，框架会检测实体T类型的[Description]主键标记，根据主键进行删除
 > 根据条件删除，无须实体定义主键
@@ -609,7 +614,7 @@ public interface ICriteria<TLeft>
                             (t1, t2) => t1.产品ID == t2.产品ID
                          ).Where(t1 => t1.支付价 > 30).AsQuery();
              var rowCount = dy.Query(query).RowCount;  
-            
+
 ```
 
 
@@ -631,6 +636,7 @@ public interface ICriteria<TLeft>
         ICriteria<TLeft> Select<TRight1, TRight2, TRight3, TRight4, TRight5, TRight6, TRight7, TRight8>(Expression<Func<TRight1, TRight2, TRight3, TRight4, TRight5, TRight6, TRight7, TRight8, dynamic>> selectExpr);
     }
 ```
+
 ```
 > Select<tb_user>(t1=>t1) //查询tb_user表的所有字段 => select t1.*
 > Select<tb_user>(t1=>new tb_user{ 用户名 = t1.用户名,账号 = t1.账号}) //查询tb_user表的指定字段 => select t1.用户名,t1.账号
@@ -698,13 +704,14 @@ public interface ICriteria<TLeft>
         ICriteria<TLeft> Where<TRight>(WhereWay whereWay, Expression<Func<TRight, bool>> whereExpr);
         ICriteria<TLeft> Where<TRight1, TRight2>(WhereWay whereWay, Expression<Func<TRight1, TRight2, bool>> whereExpr);
         #endregion
-
+    
         #region Exists 子查询
         ICriteria<TLeft> Exists(WhereWay whereWay, IDyQuery existsDyQuery);
         ICriteria<TLeft> ExistsNot(WhereWay whereWay, IDyQuery existsDyQuery);
         #endregion 
     }
 ```
+
 ```
            //条件过滤
         private static string GetUserId() //上下文计算函数
@@ -757,6 +764,7 @@ public interface ICriteria<TLeft>
         ICriteria<TLeft> Having<TModel>(WhereWay whereWay, Expression<Func<TModel, bool>> havingExpr);
     }
 ```
+
 ```
            //group,having
            var query = new DyQuery<tb_order>(t2 => t2)
@@ -807,7 +815,7 @@ public interface ICriteria<TLeft>
         Tuple<T0, T1, T2, T3, T4, T5> AsT_OneOne<T0, T1, T2, T3, T4, T5>(int tableIndex = 0) where T0 : new() where T1 : new() where T2 : new() where T3 : new() where T4 : new() where T5 : new();
         Tuple<T0, T1, T2, T3, T4, T5, T6> AsT_OneOne<T0, T1, T2, T3, T4, T5, T6>(int tableIndex = 0) where T0 : new() where T1 : new() where T2 : new() where T3 : new() where T4 : new() where T5 : new() where T6 : new();
         Tuple<T0, T1, T2, T3, T4, T5, T6, T7> AsT_OneOne<T0, T1, T2, T3, T4, T5, T6, T7>(int tableIndex = 0) where T0 : new() where T1 : new() where T2 : new() where T3 : new() where T4 : new() where T5 : new() where T6 : new() where T7 : new();
-
+    
         List<Tuple<T0, T1>> AsTList_OneOne<T0, T1>(int tableIndex = 0) where T0 : new() where T1 : new();
         List<Tuple<T0, T1, T2>> AsTList_OneOne<T0, T1, T2>(int tableIndex = 0) where T0 : new() where T1 : new() where T2 : new();
         List<Tuple<T0, T1, T2, T3>> AsTList_OneOne<T0, T1, T2, T3>(int tableIndex = 0) where T0 : new() where T1 : new() where T2 : new() where T3 : new();
@@ -819,7 +827,7 @@ public interface ICriteria<TLeft>
         //以下是一对多关系的数据处理，oneGroupExpr指定主表的分组字段
         Tuple<One, List<Many>> AsT_OneMany<One, Many>(Expression<Func<One, One>> oneGroupExpr = null, int tableIndex = 0) where One : new() where Many : new();
         List<Tuple<One, List<Many>>> AsTList_OneMany<One, Many>(Expression<Func<One, One>> oneGroupExpr = null, int tableIndex = 0) where One : new() where Many : new();
-
+    
     }
 ```
 >DyResult对象有两个属性，
@@ -843,6 +851,7 @@ PagedList<T>.TotalPages ==>> 总行数
 PagedList<T>.HasPreviousPage ==>> 是否有前一页
 PagedList<T>.HasNextPage ==>> 是否有后一页
 ```
+
 ```
 TreeNode<T> AsTree<T>();
 TreeNode<T>.Parent ==>> 父节点T类型对象
@@ -907,8 +916,8 @@ TreeNode<T>.Children ==>> 子节点TreeNode类型
     //**并发环境下，另一个线程已经修改了这条数据
     query = new DyQuery<tb_product>().Update(product).AsQuery();
     var rowCount = dy.Query(query).RowCount;//rowCount == 0 修改失败
-    
-    
+
+
 ```
 
 
@@ -926,9 +935,9 @@ TreeNode<T>.Children ==>> 子节点TreeNode类型
 ==>>生成实体
     public class sp_get_order_all
     {
- 
+     
     }
-    
+
 //视图 => 具体操作跟表实体对象一致    
 create view  v_user_order
 as 
@@ -943,7 +952,7 @@ as
         public Int32 购买数量 { get; set; }
         public String 账号 { get; set; } 
     }
-    
+
 ```
 > **约定，下划线_开头的存储过程，或视图，将不会生成实体文件。有时为了维护方便，会在数据库中建立一些日常维护的脚本，不需要给程序调用，这种场景下，可以使用下划线_开头的存储过程或视图
 > 通常表以tb开头、实体以v开头、存储过程以sp开头
@@ -965,7 +974,7 @@ end
 ==>>生成实体
     public class sp_multi_tb
     {
- 
+     
     }
     
     var query = new DyQuery<sp_multi_tb>().Proc(new sp_multi_tb { }).AsQuery();
@@ -975,7 +984,7 @@ end
             var productList = result4.AsTList<tb_product>(2);//第三张表的数据
             Console.WriteLine("tb_user count:{0},tb_categories count:{1},tb_product count:{2}"
             , userList.Count, categoryList.Count, productList.Count);
-    
+
 ```
 
 
@@ -986,7 +995,7 @@ end
             //IN 查询
             var query = new DyQuery<tb_user>().Where(t1 => t1.用户名.Dy_Right(1).Dy_In(new List<string> { "1", "2", "3" }))
                 .Select(t1 => t1.账号).AsQuery(); 
-
+    
             //Exists 子查询   
             var query = new DyQuery<tb_user>()
                      .Exists(WhereWay.And
@@ -1028,7 +1037,7 @@ end
 ##### 7、当结果集返回多个同名字段时、 默认填充第一个字段
 
 > 如果一个存储过程返回多个同名字段
-``` 
+```
 create proc sp_user_selfjoin
 as
 begin 
@@ -1132,7 +1141,7 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
      dy.Query(new DyQuery<tb_order>().Truncate());
      dy.Query(new DyQuery<tb_order_detail>().Truncate());
      dy.Query(new DyQuery<tb_product>().Truncate());
-    
+
 ```
 
 
@@ -1260,6 +1269,9 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
 | Dy_StrLE         | [字段名] <= '[参数]'                |       |
 | Dy_In            | in ([参数1],[参数2],[参数3],...)     | 支持子查询 |
 | Dy_InNot         | not in ([参数1],[参数2],[参数3],...) | 支持子查询 |
+```
+
+```
 
 ```
 
