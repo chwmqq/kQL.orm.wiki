@@ -7,7 +7,7 @@ kQL.orm 使用手册（v1.0）
 ---
 **kQL.orm**是基于.Net 4.0平台的，针对MS-SQL数据库开发的一套轻量级数据访问层框架。小巧优雅，更重要的是功能强大到让你**脑洞打开**。几乎无需配置，就能快速上手！
 
-####kQL.orm须知
+#### kQL.orm须知
     kQL.orm支持的数据库只有一种SQL Server(2005+)，暂没有计划对其他数据库做扩展支持。
     kQL.orm更加注重的是实用性，所以无需与其他ORM产品去做性能的比较（但不等于说kQL.orm的性能就一塌糊涂）。
     BUG或改进，可提交： chwmqq@126.com
@@ -23,7 +23,7 @@ kQL.orm 使用手册（v1.0）
     2017年6月(k.dbtool.engine v1.0.0.9)正式更名为：kQL.orm v1.0，并面向市场开放。
 
 
-####kQL.orm概述
+#### kQL.orm概述
     kQL.orm产品采用(db first)数据库优先模式进行处理，即您需要先建好数据库。
     配套模型层生成工具（kQL.orm.cmdTool.exe）。通过该工具可以自动生成实体层（或者叫Entity层或Model层或...），即：表>>实体，视图>>实体，存储过程>> 实体。当数据库表结构修改后，只需重新执行一遍该工具，就自动同步了映射的实体。使用方便，可以使开发者更加专注于数据库本身的设计，更加集中精力关注于多个实体模型之间的逻辑处理。
     简化数据访问操作，提升开发效率。支持存储过程、视图、表的操作，支持复杂的嵌套查询（多表join、In子查询、Exists子查询），支持大批量数据插入（bulk insert），支持复杂的更新操作（update..from..）。
@@ -34,10 +34,10 @@ kQL.orm 使用手册（v1.0）
     支持上下文环境中调用方法、属性等动态计算的变量。（如：Where(user=>user.name == GetUserName() )，其中GetUserName()是上下文中的方法。
     实例对象的增、删、改，内置事务处理。对于所有的查询，使用的事务隔离级别READ UNCOMMITTED.
 
-####kQL.orm下载
+#### kQL.orm下载
 [kQL.orm v1.0 下载](http://pan.baidu.com/s/1pKF5gmR) 
 
-####kQL.orm价格
+#### kQL.orm价格
 > 支付宝账号：chwmqq@126.com 
 |  实例并发数   |   价格   |    适用对象    | license有效期 |
 | :------: | :----: | :--------: | :--------: |
@@ -54,7 +54,7 @@ kQL.orm 使用手册（v1.0）
 目录
 ---
 
-####一、快速入门
+#### 一、快速入门
 1. 创建数据库 db-demo,并创建tb_user、tb_categories、tb_product、tb_order表,建表脚本在demo演示程序中
 2. 新建项目demo（如：路径：D:\demo），这里使用控制台程序，引用【kQL.orm.dll】，添加app.config配置文件，配置连接字符串
 ```
@@ -144,9 +144,9 @@ kQL.orm 使用手册（v1.0）
 
 
 
-####二、基础篇
+#### 二、基础篇
 
-#####1、实体生成（kQL.orm.cmdTool.exe）
+##### 1、实体生成（kQL.orm.cmdTool.exe）
     通过命令行工具，可以生成实体模型层代码。几乎支持数据库全部数据类型。
 ```
  public class tb_product
@@ -177,7 +177,7 @@ kQL.orm 使用手册（v1.0）
 
 
 
-#####2、必须知道的三大类型（DyQuery<T>、Dy、DyResult）
+##### 2、必须知道的三大类型（DyQuery<T>、Dy、DyResult）
 
 >DyQuery<T>类型：定义各种查询的入口，一般形式：var query = new DyQuery<T>() ; //T为具体的类型
 ```
@@ -248,11 +248,11 @@ public interface ICriteria<TLeft>
 >var query = new DyQuery<T>().AsQuery();//定义DyQuery
 >var result = new Dy().Query(query);//执行数据库访问
 >var jsonResult = result.AsJson();//将结果集，转成json字符串
->```
+```
 
 
 
-#####3、弄明白Lambda推导形参（表别名），【很重要】
+##### 3、弄明白Lambda推导形参（表别名），【很重要】
 
 直接上代码说明：
 ```
@@ -305,7 +305,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####4、IDyQuery接口，定义查询接口
+##### 4、IDyQuery接口，定义查询接口
 
 ```
         /// <summary>
@@ -327,7 +327,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####5、IProc接口，执行存储过程
+##### 5、IProc接口，执行存储过程
 
 > kQL.orm使用存储过程很方便，因为通过kQL.orm.cmdTool工具，将存储过程生成了实体类。
 ```
@@ -361,7 +361,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####6、IInsertInst接口，执行插入操作
+##### 6、IInsertInst接口，执行插入操作
 
 ```
     public interface IInsertInst<TLeft> : IDyQuery
@@ -498,7 +498,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####7、IDelete、IDeleteInst接口，执行删除操作
+##### 7、IDelete、IDeleteInst接口，执行删除操作
 
 ```
     public interface IDelete<TLeft>
@@ -551,7 +551,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####8、IUpdate、ISet、IUpdateInst接口，执行更新操作
+##### 8、IUpdate、ISet、IUpdateInst接口，执行更新操作
 
 ```
     public interface IUpdate<TLeft>
@@ -614,7 +614,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####9、ISelect接口，执行查询操作
+##### 9、ISelect接口，执行查询操作
 
 ```
     public interface ISelect<TLeft>
@@ -631,18 +631,18 @@ public interface ICriteria<TLeft>
         ICriteria<TLeft> Select<TRight1, TRight2, TRight3, TRight4, TRight5, TRight6, TRight7, TRight8>(Expression<Func<TRight1, TRight2, TRight3, TRight4, TRight5, TRight6, TRight7, TRight8, dynamic>> selectExpr);
     }
 ```
-> ```
+```
 > Select<tb_user>(t1=>t1) //查询tb_user表的所有字段 => select t1.*
 > Select<tb_user>(t1=>new tb_user{ 用户名 = t1.用户名,账号 = t1.账号}) //查询tb_user表的指定字段 => select t1.用户名,t1.账号
 > Select<tb_user>(t1=>1) //查询=> select 1
 > Select<tb_user>(t1=> new { 总计 = DyExtFn.Dy_CountN(1) ) //查询=> select count(1) as 总计
 > Select<tb_user>(t1=> new { 总计 = t1.账号.Dy_CountN(1) ) //查询=> select count(t1.账号) as 总计
 > Select<tb_order, tb_order_detail>((t1, t2) => new { t1.订单ID, t1.账号, 明细数量 = t2.订单ID.Dy_Count() }) //=> select t1.订单ID, t1.账号,count(t2.订单ID) as 明细数量
-> ```
+```
 
 
 
-#####10、IOrder接口，指定排序
+##### 10、IOrder接口，指定排序
 
 ```
     public interface IOrder<TLeft>
@@ -663,7 +663,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####11、IJoin接口，连接查询
+##### 11、IJoin接口，连接查询
 
 ```
     public interface IJoin<TLeft>
@@ -684,7 +684,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####12、IWhere接口、条件过滤
+##### 12、IWhere接口、条件过滤
 
 ```
     public interface IWhere<TLeft>
@@ -742,7 +742,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####13、IGroup、IHaving、分组过滤
+##### 13、IGroup、IHaving、分组过滤
 
 ```
     public interface IGroup<TLeft>
@@ -784,7 +784,7 @@ public interface ICriteria<TLeft>
 
 
 
-#####14、强大的DyResult，继承自IDyResult接口
+##### 14、强大的DyResult，继承自IDyResult接口
 
 ```
     public interface IDyResult
@@ -857,16 +857,16 @@ TreeNode<T>.Children ==>> 子节点TreeNode类型
 
 
 
-####三、进阶篇
+#### 三、进阶篇
 
-#####1、开发过程中调试
+##### 1、开发过程中调试
 >有时我们在开发的过程中查看生成的SQL语句，可以通过如下方式：
 > var query = new DyQuery<T>().AsQuery(); 
 > var SQL = query.ToString();//生成的SQL语句
 
 
 
-#####2、版本控制
+##### 2、版本控制
 
 >版本控制通过两种方式进行控制
 >方法一：设计数据表的时，将字段定义为timestamp类型，实体文件中生成 [Category(TIMESTAMP)] string 类型、将转为base64字符串
@@ -913,7 +913,7 @@ TreeNode<T>.Children ==>> 子节点TreeNode类型
 
 
 
-#####3、表、视图、存储过程约定规则
+##### 3、表、视图、存储过程约定规则
 ```
  //存储过程
  create proc sp_get_order_all
@@ -950,7 +950,7 @@ as
 
 
 
-#####4、存储过程允许返回多张表
+##### 4、存储过程允许返回多张表
 
 >IDyResult接口中的大多数方法，都有一个默认形参tableIndex=0，默认取结果集的第一张表。大多数情况都可以得到满足。但有些场景下需要返回多张表，kQL.orm处理的方式，通过存储过程。
 ```
@@ -980,7 +980,7 @@ end
 
 
 
-#####5、In子查询，exists子查询
+##### 5、In子查询，exists子查询
 
 ```
             //IN 查询
@@ -1009,7 +1009,7 @@ end
 
 
 
-#####6、Update..From..方式更新数据
+##### 6、Update..From..方式更新数据
 
 >通过ISet接口实现
 ```
@@ -1025,7 +1025,7 @@ end
 
 
 
-#####7、当结果集返回多个同名字段时、 默认填充第一个字段
+##### 7、当结果集返回多个同名字段时、 默认填充第一个字段
 
 > 如果一个存储过程返回多个同名字段
 ``` 
@@ -1057,7 +1057,7 @@ var user = dy.Query(query).AsDyT<tb_user>();
 
 
 
-#####8、Where条件，bool类型，null类型的处理
+##### 8、Where条件，bool类型，null类型的处理
 
 > **Where条件中bool类型必须使用二元表达式
 ```
@@ -1071,7 +1071,7 @@ var user = dy.Query(query).AsDyT<tb_user>();
 
 
 
-#####9、动态查询示例
+##### 9、动态查询示例
 
 >业务中页面查询条件动态组合，简单演示动态查询
 ```
@@ -1090,7 +1090,7 @@ var result = dy.Query(top1Query);
 
 
 
-#####10、DyResult中的 AsT...方法
+##### 10、DyResult中的 AsT...方法
 
 >以上所有演示，AsT...相关方法都使用的是kQL.orm.cmdTool生成的实体对象
 >**您可以自动定义类型进行映射，不一定使用生成的实体对象
@@ -1118,7 +1118,7 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
 
 
 
-#####11、通过truncate命令清空表
+##### 11、通过truncate命令清空表
 
 ```
     public interface ITruncate<TLeft> : IDyQuery
@@ -1137,7 +1137,7 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
 
 
 
-#####12、额外的配置项
+##### 12、额外的配置项
 
 >kQL.orm.command.timeout：sql command命令执行超时时间，默认30秒
 >kQL.orm.bulk.timeout：批量插入超时时间，默认0不超时
@@ -1150,10 +1150,11 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
 
 
 
-####四、扩展函数速查表
+#### 四、扩展函数速查表
 
 > public static class DyExtFn：所有扩展函数都定义在该类中
-#####字符串函数 
+
+##### 字符串函数 
 | 扩展函数名         | DB函数名      | 说明                        |
 | :------------ | :--------- | :------------------------ |
 | Dy_Ascii      | ascii      |                           |
@@ -1180,7 +1181,7 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
 | Dy_Replace    | replace    |                           |
 | Dy_Replicate  | replicate  |                           |
 
-#####日期时间函数 
+##### 日期时间函数 
 | 扩展函数名         | DB函数名      | 说明                           |
 | :------------ | :--------- | :--------------------------- |
 | Dy_DateAdd    | dateadd    |                              |
@@ -1195,7 +1196,7 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
 | Dy_TimeFrt    | 无          | 上下文中DateTime对象的扩展方法          |
 
 
-#####数学函数 
+##### 数学函数 
 | 扩展函数名        | DB函数名   | 说明                       |
 | :----------- | :------ | :----------------------- |
 | Dy_M_Abs     | abs     |                          |
@@ -1230,13 +1231,13 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
 | Dy_Min    | min   |                           |
 | Dy_Sum    | sum   |                           |
 
-#####转型函数 
+##### 转型函数 
 | 扩展函数名      | DB函数名   | 说明   |
 | :--------- | :------ | :--- |
 | Dy_Convert | convert |      |
 | Dy_Cast    | cast    |      |
 
-#####系统函数
+##### 系统函数
 | 扩展函数名        | DB函数名     | 说明   |
 | :----------- | :-------- | :--- |
 | Dy_NewId     | newid     |      |
@@ -1244,7 +1245,7 @@ var dtoList = dy.Query(query).AsTList<Order_DTO>();
 | Dy_IsNull    | isnull    |      |
 | Dy_IsDate    | isdate    |      |
 
-#####自定义扩展函数 
+##### 自定义扩展函数 
 | 扩展函数名            | DB函数名                          | 说明    |
 | :--------------- | :----------------------------- | :---- |
 | Dy_StartsWith    | like '[参数]%'                   |       |
